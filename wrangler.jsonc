@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the Vite build in ./dist as a static site.
+// Build command: npm run build   Deploy command: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hapag",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths fall back to index.html (the app uses hash routes, so this is a safety net)
+    "not_found_handling": "single-page-application"
+  }
+}
