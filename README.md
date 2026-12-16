@@ -2,7 +2,7 @@
 
 An offline-first progressive web app (PWA) for planning Filipino meals day by day, week by week and month by month.
 
-- 60 built-in Filipino dishes. The ingredient lists are standard, the cooking steps are written for Hapag, and each recipe links to Panlasang Pinoy for the full original with photos.
+- 120 built-in Filipino dishes. The ingredient lists are standard, the cooking steps are written for Hapag, and each recipe links to Panlasang Pinoy for the full original with photos.
 - Planner with day, week and month views, four meal slots per day, and "copy last week".
 - "Ano'ng ulam?" random picker with filters (easy, lazy, under 30 min, budget, veggie, favorites, skip dishes already planned this week).
 - Shopping list built from any date range, totaled and grouped by aisle, with check-off and extra items.
@@ -58,7 +58,7 @@ npx wrangler pages deploy dist --project-name hapag
 
 ```
 src/
-  data/recipes-a.js, recipes-b.js   the 60-dish dataset
+  data/recipes-a.js … recipes-d.js  the 120-dish dataset
   data/recipes.js                    merges the data, plus meal, tag and slot definitions
   lib/store.js                       IndexedDB store: plan, favorites, custom recipes, shopping list
   lib/dates.js, format.js, categorize.js, router.js
@@ -69,7 +69,7 @@ public/                              icons, favicon, Cloudflare _headers
 
 ## Adding built-in dishes
 
-Add an entry to `src/data/recipes-b.js`. Ingredients use `[quantity, unit, name, category]`, where category is `m` meat, `s` seafood, `p` produce, `d` eggs and dairy, `k` pantry, `o` other. The "Under 30 min" tag is worked out from `prep + cook`.
+Add an entry to `src/data/recipes-d.js`. Ingredients use `[quantity, unit, name, category]`, where category is `m` meat, `s` seafood, `p` produce, `d` eggs and dairy, `k` pantry, `o` other. The "Under 30 min" tag is worked out from `prep + cook`.
 
 ## Content note
 

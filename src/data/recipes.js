@@ -1,5 +1,7 @@
 import { recipesA } from './recipes-a.js';
 import { recipesB } from './recipes-b.js';
+import { recipesC } from './recipes-c.js';
+import { recipesD } from './recipes-d.js';
 
 const SOURCE = 'https://panlasangpinoy.com/?s=';
 
@@ -16,7 +18,7 @@ function normalize(r) {
   };
 }
 
-export const builtInRecipes = [...recipesA, ...recipesB].map(normalize);
+export const builtInRecipes = [...recipesA, ...recipesB, ...recipesC, ...recipesD].map(normalize);
 
 export const MEALS = [
   { id: 'breakfast', label: 'Breakfast' },
