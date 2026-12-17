@@ -3,7 +3,7 @@
 An offline-first progressive web app (PWA) for planning Filipino meals day by day, week by week and month by month.
 
 - 120 built-in Filipino dishes. The ingredient lists are standard, the cooking steps are written for Hapag, and each recipe links to Panlasang Pinoy for the full original with photos.
-- 120 easy, lazy, budget and mostly under-30-minute dishes from around the world (East and Southeast Asia, South Asia, the Middle East, Africa, Europe and the Americas). Each shows its country, can be filtered with "World dishes" or searched by country, and links to a web search for more versions.
+- 240 easy, lazy, budget and mostly under-30-minute dishes from around the world, with a deep Asian section (Japan, South Korea, China, Taiwan, Hong Kong, Southeast and South Asia) plus the Middle East, Africa, Europe and the Americas. Each shows its country, can be filtered with "World dishes" or searched by country, and links to a web search for more versions.
 - Planner with day, week and month views, four meal slots per day, and "copy last week".
 - "Ano'ng ulam?" random picker with filters (easy, lazy, under 30 min, budget, veggie, favorites, skip dishes already planned this week).
 - Shopping list built from any date range, totaled and grouped by aisle, with check-off and extra items.
@@ -60,7 +60,8 @@ npx wrangler pages deploy dist --project-name hapag
 ```
 src/
   data/recipes-a.js … recipes-d.js  the 120 Filipino dishes
-  data/recipes-e.js … recipes-h.js  the 120 world dishes (Asia; South Asia, Middle East, Africa; Europe; Americas)
+  data/recipes-e.js … recipes-h.js  120 world dishes (Asia; South Asia, Middle East, Africa; Europe; Americas)
+  data/recipes-i.js … recipes-l.js  120 more Asian dishes (Japan; South Korea; China, Taiwan, Hong Kong; Southeast and South Asia)
   data/recipes.js                    merges the data, plus meal, tag and slot definitions
   lib/store.js                       IndexedDB store: plan, favorites, custom recipes, shopping list
   lib/dates.js, format.js, categorize.js, router.js

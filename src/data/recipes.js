@@ -6,6 +6,10 @@ import { recipesE } from './recipes-e.js';
 import { recipesF } from './recipes-f.js';
 import { recipesG } from './recipes-g.js';
 import { recipesH } from './recipes-h.js';
+import { recipesI } from './recipes-i.js';
+import { recipesJ } from './recipes-j.js';
+import { recipesK } from './recipes-k.js';
+import { recipesL } from './recipes-l.js';
 
 const PINOY_SOURCE = 'https://panlasangpinoy.com/?s=';
 const WORLD_SOURCE = 'https://www.google.com/search?q=';
@@ -31,7 +35,8 @@ function normalize(r) {
 
 export const builtInRecipes = [
   ...recipesA, ...recipesB, ...recipesC, ...recipesD,
-  ...recipesE, ...recipesF, ...recipesG, ...recipesH
+  ...recipesE, ...recipesF, ...recipesG, ...recipesH,
+  ...recipesI, ...recipesJ, ...recipesK, ...recipesL
 ].map(normalize);
 
 export const MEALS = [
