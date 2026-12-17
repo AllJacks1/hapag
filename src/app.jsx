@@ -57,7 +57,11 @@ export function App() {
       )}
       <main class="content">{store.ready ? screenFor(route) : <p class="loading">Loading…</p>}</main>
       <nav class="tabbar" aria-label="Main">
-        {NAV.map((n) => (
+        {NAV.map((n) => n.path === '/pick' ? (
+          <a key={n.path} href={'#' + n.path} class={`fab-tab ${activeNav === n.path ? 'on' : ''}`} aria-label={n.label} aria-current={activeNav === n.path ? 'page' : undefined}>
+            <span class="fab"><Icon name={n.icon} size={24} /></span>
+          </a>
+        ) : (
           <a key={n.path} href={'#' + n.path} class={activeNav === n.path ? 'on' : ''} aria-current={activeNav === n.path ? 'page' : undefined}>
             <Icon name={n.icon} size={22} />
             <span>{n.label}</span>

@@ -55,7 +55,7 @@ export function Today() {
       <Header sub={longDate(today)} title="Today's meals" />
 
       <button class="pick-cta" onClick={() => go('/pick')}>
-        <Icon name="dice" size={28} />
+        <span class="ico"><Icon name="dice" size={22} /></span>
         <span><strong>Ano'ng ulam?</strong><span>Can't decide? Get a random dish.</span></span>
         <Icon name="right" />
       </button>

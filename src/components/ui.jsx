@@ -67,8 +67,8 @@ export function Header({ title, sub, back, actions }) {
     <header class="page-head">
       {back && <button class="icon-btn" onClick={() => history.back()} aria-label="Back"><Icon name="back" /></button>}
       <div class="page-head-text">
-        {sub && <p class="eyebrow">{sub}</p>}
         <h1>{title}</h1>
+        {sub && <p class="page-sub">{sub}</p>}
       </div>
       {actions}
     </header>

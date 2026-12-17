@@ -12,8 +12,8 @@ export default defineConfig({
         name: 'Hapag: Pinoy Meal Planner',
         short_name: 'Hapag',
         description: 'Plan your daily, weekly and monthly Filipino meals. Works offline.',
-        theme_color: '#C4532B',
-        background_color: '#FBF7F0',
+        theme_color: '#F4F4F5',
+        background_color: '#F4F4F5',
         display: 'standalone',
         start_url: '/',
         scope: '/',
@@ -25,7 +25,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
         navigateFallback: '/index.html'
       }
     })

@@ -39,11 +39,13 @@ export function Plan({ query }) {
 
   return (
     <div>
-      <div class="seg wide" role="tablist" aria-label="Plan view">
-        {VIEWS.map((v) => (
-          <button key={v.id} role="tab" aria-selected={view === v.id} class={view === v.id ? 'on' : ''} onClick={() => set({ view: v.id })}>{v.label}</button>
-        ))}
-      </div>
+      <header class="page-head">
+        <div class="seg grow" role="tablist" aria-label="Plan view">
+          {VIEWS.map((v) => (
+            <button key={v.id} role="tab" aria-selected={view === v.id} class={view === v.id ? 'on' : ''} onClick={() => set({ view: v.id })}>{v.label}</button>
+          ))}
+        </div>
+      </header>
 
       <div class="pager">
         <button class="icon-btn" onClick={() => step(-1)} aria-label="Previous"><Icon name="left" /></button>
