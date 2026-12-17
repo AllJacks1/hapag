@@ -3,6 +3,9 @@ import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  // Vite's default target needs iOS 16.4 / Chrome 111+, and older phones show a blank page.
+  // Compile down so older iPhones and Android browsers can still run the app.
+  build: { target: ['es2019', 'safari13', 'chrome80'], cssTarget: ['safari13', 'chrome80'] },
   plugins: [
     preact(),
     VitePWA({
