@@ -3,6 +3,7 @@
 An offline-first progressive web app (PWA) for planning Filipino meals day by day, week by week and month by month.
 
 - 120 built-in Filipino dishes. The ingredient lists are standard, the cooking steps are written for Hapag, and each recipe links to Panlasang Pinoy for the full original with photos.
+- 120 easy, lazy, budget and mostly under-30-minute dishes from around the world (East and Southeast Asia, South Asia, the Middle East, Africa, Europe and the Americas). Each shows its country, can be filtered with "World dishes" or searched by country, and links to a web search for more versions.
 - Planner with day, week and month views, four meal slots per day, and "copy last week".
 - "Ano'ng ulam?" random picker with filters (easy, lazy, under 30 min, budget, veggie, favorites, skip dishes already planned this week).
 - Shopping list built from any date range, totaled and grouped by aisle, with check-off and extra items.
@@ -58,7 +59,8 @@ npx wrangler pages deploy dist --project-name hapag
 
 ```
 src/
-  data/recipes-a.js … recipes-d.js  the 120-dish dataset
+  data/recipes-a.js … recipes-d.js  the 120 Filipino dishes
+  data/recipes-e.js … recipes-h.js  the 120 world dishes (Asia; South Asia, Middle East, Africa; Europe; Americas)
   data/recipes.js                    merges the data, plus meal, tag and slot definitions
   lib/store.js                       IndexedDB store: plan, favorites, custom recipes, shopping list
   lib/dates.js, format.js, categorize.js, router.js
@@ -69,8 +71,8 @@ public/                              icons, favicon, Cloudflare _headers
 
 ## Adding built-in dishes
 
-Add an entry to `src/data/recipes-d.js`. Ingredients use `[quantity, unit, name, category]`, where category is `m` meat, `s` seafood, `p` produce, `d` eggs and dairy, `k` pantry, `o` other. The "Under 30 min" tag is worked out from `prep + cook`.
+Add Filipino dishes to `src/data/recipes-d.js` and world dishes to the regional file in `recipes-e.js` … `recipes-h.js`, with an `origin` country. Recipes without `origin` count as Filipino and link to Panlasang Pinoy. Ingredients use `[quantity, unit, name, category]`, where category is `m` meat, `s` seafood, `p` produce, `d` eggs and dairy, `k` pantry, `o` other. The "Under 30 min" tag is worked out from `prep + cook`.
 
 ## Content note
 
-The cooking steps are original text. Panlasang Pinoy's instructions and photos are copyrighted and are not copied. Every built-in recipe links to a Panlasang Pinoy search for that dish, so readers can find the original.
+The cooking steps are original text. Panlasang Pinoy's instructions and photos are copyrighted and are not copied. Every built-in Filipino recipe links to a Panlasang Pinoy search for that dish, so readers can find the original. World dishes link to a general web search.

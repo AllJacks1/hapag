@@ -2,23 +2,37 @@ import { recipesA } from './recipes-a.js';
 import { recipesB } from './recipes-b.js';
 import { recipesC } from './recipes-c.js';
 import { recipesD } from './recipes-d.js';
+import { recipesE } from './recipes-e.js';
+import { recipesF } from './recipes-f.js';
+import { recipesG } from './recipes-g.js';
+import { recipesH } from './recipes-h.js';
 
-const SOURCE = 'https://panlasangpinoy.com/?s=';
+const PINOY_SOURCE = 'https://panlasangpinoy.com/?s=';
+const WORLD_SOURCE = 'https://www.google.com/search?q=';
+export const HOME_ORIGIN = 'Philippines';
 
 function normalize(r) {
   const total = r.prep + r.cook;
   const tags = r.tags.filter((t) => t !== 'quick');
   if (total <= 30) tags.push('quick');
+  const origin = r.origin || HOME_ORIGIN;
+  const name = r.name.replace(/[^\w\s-]/g, ' ').trim();
+  const pinoy = origin === HOME_ORIGIN;
   return {
     ...r,
+    origin,
     tags,
     total,
     builtIn: true,
-    source: SOURCE + encodeURIComponent(r.name.replace(/[^\w\s-]/g, ' ').trim())
+    source: pinoy ? PINOY_SOURCE + encodeURIComponent(name) : WORLD_SOURCE + encodeURIComponent(name + ' recipe'),
+    sourceName: pinoy ? 'Panlasang Pinoy' : null
   };
 }
 
-export const builtInRecipes = [...recipesA, ...recipesB, ...recipesC, ...recipesD].map(normalize);
+export const builtInRecipes = [
+  ...recipesA, ...recipesB, ...recipesC, ...recipesD,
+  ...recipesE, ...recipesF, ...recipesG, ...recipesH
+].map(normalize);
 
 export const MEALS = [
   { id: 'breakfast', label: 'Breakfast' },
@@ -46,3 +60,6 @@ export const SLOTS = [
 export const CATEGORIES = {
   m: 'Meat', s: 'Seafood', p: 'Produce', d: 'Eggs and dairy', k: 'Pantry', o: 'Other'
 };
+
+// True for built-in dishes from outside the Philippines
+export const isWorld = (r) => !!r.origin && r.origin !== HOME_ORIGIN;

@@ -1,7 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import { Icon } from './Icon.jsx';
 import { initials, tone, formatTime } from '../lib/format.js';
-import { TAGS } from '../data/recipes.js';
+import { TAGS, isWorld } from '../data/recipes.js';
 
 export function Tile({ recipe, size = 44 }) {
   if (recipe.photo) {
@@ -30,7 +30,7 @@ export function RecipeRow({ recipe, onClick, right }) {
         <Tile recipe={recipe} />
         <span class="row-text">
           <span class="row-title">{recipe.name}</span>
-          <span class="row-sub">{formatTime(recipe.total)} · {recipe.desc}</span>
+          <span class="row-sub">{formatTime(recipe.total)} · {isWorld(recipe) ? `${recipe.origin} · ` : ''}{recipe.desc}</span>
         </span>
       </button>
       {right}

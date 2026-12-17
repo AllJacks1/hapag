@@ -374,6 +374,7 @@ img.tile { border-radius: var(--radius-md); }
 /* Recipe detail */
 .hero { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
 .hero-title { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+.origin { margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
 .hero-photo { width: 112px; height: 112px; border-radius: var(--radius); object-fit: cover; flex-shrink: 0; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .facts div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }

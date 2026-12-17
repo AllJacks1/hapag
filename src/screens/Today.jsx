@@ -81,7 +81,7 @@ export function Today() {
         {canInstall && <button class="btn primary block mt" onClick={install}><Icon name="install" size={18} /> Install Hapag on this device</button>}
       </section>
 
-      <p class="credit">Dish ideas inspired by <a href="https://panlasangpinoy.com/" target="_blank" rel="noopener">Panlasang Pinoy</a>. Each recipe links to the original.</p>
+      <p class="credit">Dish ideas inspired by <a href="https://panlasangpinoy.com/" target="_blank" rel="noopener">Panlasang Pinoy</a>. Each Filipino recipe links to the original.</p>
     </div>
   );
 }

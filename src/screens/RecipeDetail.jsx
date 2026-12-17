@@ -6,7 +6,7 @@ import { toast } from '../components/Toast.jsx';
 import { useStore, findRecipe, toggleFav, deleteCustom } from '../lib/store.js';
 import { go } from '../lib/router.js';
 import { formatTime, formatQty } from '../lib/format.js';
-import { MEALS } from '../data/recipes.js';
+import { MEALS, isWorld } from '../data/recipes.js';
 
 export function RecipeDetail({ id }) {
   const s = useStore();
@@ -44,6 +44,7 @@ export function RecipeDetail({ id }) {
         <div>
           <h1 class="hero-title">{r.name}</h1>
           <p class="muted">{r.desc}</p>
+          {isWorld(r) && <p class="origin">{r.origin}</p>}
         </div>
       </div>
 
@@ -81,7 +82,9 @@ export function RecipeDetail({ id }) {
 
       {r.builtIn && (
         <a class="source" href={r.source} target="_blank" rel="noopener">
-          <span><strong>See the full recipe on Panlasang Pinoy</strong><span>Photos, tips and the original method. Needs internet.</span></span>
+          {r.sourceName
+            ? <span><strong>See the full recipe on {r.sourceName}</strong><span>Photos, tips and the original method. Needs internet.</span></span>
+            : <span><strong>Find more versions online</strong><span>Search the web for photos and other takes on this dish. Needs internet.</span></span>}
           <Icon name="external" />
         </a>
       )}
